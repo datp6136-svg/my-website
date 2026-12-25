@@ -14,20 +14,63 @@
   html, body {
     width: 100%;
     height: 100%;
-    overflow: hidden; /* Ẩn thanh cuộn thừa */
+    overflow: hidden;
+    background-color: #000;
   }
 
-  .video-bg {
+  .video-container {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    object-fit: cover; /* Giúp video luôn phủ kín màn hình mà không bị méo */
-    z-index: -1; /* Đẩy video ra lớp nền phía sau */
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
   }
 
-  /* Phần nội dung chữ/nút bấm đè lên trên video */
+  .video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.77vh;
+    transform: translate(-50%, -50%);
+    border: none;
+  }
+
+  #welcome-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: sans-serif;
+    transition: opacity 0.5s ease;
+  }
+
+  #enter-btn {
+    padding: 14px 36px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+    background: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  #enter-btn:hover {
+    transform: scale(1.05);
+  }
+
   .overlay-content {
     position: relative;
     z-index: 1;
@@ -45,20 +88,40 @@
 </head>
 <body>
 
- <iframe 
-  class="video-bg" 
-  src="https://www.youtube.com/watch?v=72dUZqhTlnU" 
-  frameborder="0" 
-  allow="autoplay; encrypted-media" 
-  allowfullscreen>
-</iframe>
+  <div id="welcome-screen">
+    <h2 style="margin-bottom: 20px; font-weight: 500; letter-spacing: 1px;">Chào mừng bạn đến với Website</h2>
+    <button id="enter-btn">Khám phá ngay</button>
+  </div>
 
+  <div class="video-container">
+    <iframe 
+      id="bg-video"
+      class="video-bg" 
+      allow="autoplay; encrypted-media" 
+      allowfullscreen>
+    </iframe>
+  </div>
 
-
-  <!-- có thể xóa thẻ div này nếu chỉ muốn hiện mỗi video -->
   <div class="overlay-content">
     <h1>test</h1>
   </div>
+
+  <script>
+    var videoId = "72dUZqhTlnU";
+    var iframe = document.getElementById("bg-video");
+    iframe.src = "https://youtube.com" + videoId + "?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=" + videoId + "&controls=0&rel=0&playsinline=1";
+
+    document.getElementById("enter-btn").addEventListener("click", function() {
+      var screen = document.getElementById("welcome-screen");
+      screen.style.opacity = "0";
+      setTimeout(function() {
+        screen.style.display = "none";
+      }, 500);
+
+      iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+    });
+  </script>
 
 </body>
 </html>
