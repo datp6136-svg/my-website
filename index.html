@@ -6,14 +6,6 @@
 <title>Full Screen Video</title>
 <style>
   * {
-    margin: 0;<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Full Screen Video</title>
-<style>
-  * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -26,152 +18,14 @@
     background-color: #000;
   }
 
-  .video-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  #player {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    border: none;
-  }
-
-  #sound-btn {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 10;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    backdrop-filter: blur(4px);
-    transition: transform 0.2s, background 0.2s;
-  }
-
-  #sound-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: scale(1.08);
-  }
-</style>
-</head>
-<body>
-
-  <div class="video-container">
-    <div id="player"></div>
-  </div>
-
-  <button id="sound-btn" title="Bật/Tắt âm thanh">🔇</button>
-
-  <script>
-    var tag = document.createElement('script');
-    tag.src = "https://www." + "youtube" + ".com/iframe_api";
-    var firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-    var player;
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('player', {
-        videoId: '72dUZqhTlnU',
-        playerVars: {
-          'autoplay': 1,
-          'mute': 1,
-          'loop': 1,
-          'playlist': '72dUZqhTlnU',
-          'controls': 0,
-          'rel': 0,
-          'playsinline': 1,
-          'origin': window.location.origin
-        },
-        events: {
-          'onReady': function(event) {
-            event.target.mute();
-            event.target.playVideo();
-          }
-        }
-      });
-    }
-
-    var btn = document.getElementById("sound-btn");
-    btn.addEventListener("click", function() {
-      if (!player || typeof player.isMuted !== 'function') return;
-      
-      if (player.isMuted()) {
-        player.unMute();
-        player.setVolume(100);
-        player.playVideo();
-        btn.textContent = "🔊";
-      } else {
-        player.mute();
-        btn.textContent = "🔇";
-      }
-    });
-  </script>
-
-</body>
-</html>
-
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background-color: #000;
-  }
-
-  .video-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
   .video-bg {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    border: none;
-  }
-
-  .overlay-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-family: sans-serif;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
-    pointer-events: none;
+    object-fit: contain;
+    z-index: 0;
   }
 
   #sound-btn {
@@ -202,43 +56,19 @@
 </head>
 <body>
 
-  <div class="video-container">
-    <iframe 
-      id="bg-video"
-      class="video-bg" 
-      allow="autoplay; encrypted-media" 
-      allowfullscreen>
-    </iframe>
-  </div>
-
-  <div class="overlay-content">
-    <h1>test</h1>
-  </div>
+  <video id="bg-video" class="video-bg" autoplay muted loop playsinline>
+    <source src="https://res.cloudinary.com/vct90psy/video/upload/v1798222163/video.mp4" type="video/mp4">
+  </video>
 
   <button id="sound-btn" title="Bật/Tắt âm thanh">🔇</button>
 
   <script>
-    var host = "https://www." + "youtube" + ".com/embed/";
-    var videoId = "72dUZqhTlnU";
-    var params = "?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=" + videoId + "&controls=0&rel=0&playsinline=1";
-    
-    var iframe = document.getElementById("bg-video");
-    iframe.src = host + videoId + params;
-
+    var video = document.getElementById("bg-video");
     var btn = document.getElementById("sound-btn");
-    var isMuted = true;
 
     btn.addEventListener("click", function() {
-      if (isMuted) {
-        iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
-        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-        btn.textContent = "🔊";
-        isMuted = false;
-      } else {
-        iframe.contentWindow.postMessage('{"event":"command","func":"mute","args":""}', '*');
-        btn.textContent = "🔇";
-        isMuted = true;
-      }
+      video.muted = !video.muted;
+      btn.textContent = video.muted ? "🔇" : "🔊";
     });
   </script>
 
