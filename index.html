@@ -38,36 +38,6 @@
     border: none;
   }
 
-  #welcome-screen {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-family: sans-serif;
-    transition: opacity 0.5s ease;
-  }
-
-  #enter-btn {
-    padding: 14px 36px;
-    font-size: 16px;
-    font-weight: bold;
-    color: #000;
-    background: #fff;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-  }
-
-  #enter-btn:hover {
-    transform: scale(1.05);
-  }
-
   .overlay-content {
     position: relative;
     z-index: 2;
@@ -80,15 +50,36 @@
     color: white;
     font-family: sans-serif;
     text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    pointer-events: none;
+  }
+
+  #sound-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  #sound-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.08);
   }
 </style>
 </head>
 <body>
-
-  <div id="welcome-screen">
-    <h2 style="margin-bottom: 20px; font-weight: 500; letter-spacing: 1px;">Chào mừng bạn đến với Website</h2>
-    <button id="enter-btn">Khám phá ngay</button>
-  </div>
 
   <div class="video-container">
     <iframe 
@@ -103,23 +94,30 @@
     <h1>test</h1>
   </div>
 
+  <button id="sound-btn" title="Bật/Tắt âm thanh">🔇</button>
+
   <script>
-    var host = "https://www." + "https://youtube.com";
+    var host = "https://www." + "youtube" + ".com/embed/";
     var videoId = "72dUZqhTlnU";
     var params = "?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=" + videoId + "&controls=0&rel=0&playsinline=1";
     
     var iframe = document.getElementById("bg-video");
     iframe.src = host + videoId + params;
 
-    document.getElementById("enter-btn").addEventListener("click", function() {
-      var screen = document.getElementById("welcome-screen");
-      screen.style.opacity = "0";
-      setTimeout(function() {
-        screen.style.display = "none";
-      }, 500);
+    var btn = document.getElementById("sound-btn");
+    var isMuted = true;
 
-      iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
-      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+    btn.addEventListener("click", function() {
+      if (isMuted) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+        btn.textContent = "🔊";
+        isMuted = false;
+      } else {
+        iframe.contentWindow.postMessage('{"event":"command","func":"mute","args":""}', '*');
+        btn.textContent = "🔇";
+        isMuted = true;
+      }
     });
   </script>
 
