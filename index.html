@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Full Screen Video</title>
+<title>Full Screen Video with Scroll</title>
 <style>
   * {
     margin: 0;
@@ -13,9 +13,12 @@
 
   html, body {
     width: 100%;
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto; /* Cho phép cuộn dọc */
     background-color: #000;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #fff;
   }
 
   .video-bg {
@@ -26,6 +29,46 @@
     height: 100vh;
     object-fit: contain;
     z-index: 0;
+  }
+
+  /* Khung chứa nội dung có thể cuộn */
+  .scroll-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+
+  /* Khu vực trống đầu tiên để hiển thị trọn vẹn video */
+  .hero-spacer {
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 32px;
+    pointer-events: none;
+  }
+
+  .scroll-hint {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Phần nội dung bên dưới khi người dùng cuộn xuống */
+  .content-section {
+    min-height: 100vh;
+    background: rgba(10, 15, 25, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 60px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
   }
 
   #sound-btn {
@@ -59,6 +102,23 @@
   <video id="bg-video" class="video-bg" autoplay muted loop playsinline>
     <source src="https://res.cloudinary.com/vct90psy/video/upload/v1798222163/video.mp4" type="video/mp4">
   </video>
+
+  <div class="scroll-content">
+    <!-- Màn hình đầu tiên hiển thị full video -->
+    <div class="hero-spacer">
+      <div class="scroll-hint">↓ Cuộn xuống để xem thêm</div>
+    </div>
+
+    <!-- Nội dung mở rộng bên dưới -->
+    <section class="content-section">
+      <div class="container">
+        <h2>Chi tiết mô phỏng</h2>
+        <p style="margin-top: 16px; line-height: 1.6; color: #cbd5e1;">
+         nnnn.
+        </p>
+      </div>
+    </section>
+  </div>
 
   <button id="sound-btn" title="Bật/Tắt âm thanh">🔇</button>
 
